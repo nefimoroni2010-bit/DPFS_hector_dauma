@@ -37,5 +37,20 @@ Para el diseño de interfaz (UI), la experiencia de usuario (UX) y la estructura
 ---
 
 ## 📂 Estructura del Repositorio
+
+* `/Wireframes`: Bocetos estructurales de las 5 vistas principales (Home, Detalle de producto, Carrito de compras, Registro y Login).
+* `/views`: Vistas HTML del proyecto (`index.html`, `productDetail.html`, `productCart.html`, `register.html`, `login.html`).
+* `/styles`: Hojas de estilo CSS.
+
+---
+
+## 📋 Tablero de Trabajo
+* [Ver Tablero Kanban en GitHub Projects](https://github.com/users/nefimoroni2010-bit/projects/1)
+
+
+
+
+
+
 * `/wireframes`: Bocetos estructurales de las 5 vistas principales (Home, Detalle de producto, Carrito de compras, Registro y Login).
 * `/design`: Logo oficial de Insert Coin, paleta de colores y tipografías del proyecto.
