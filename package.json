@@ -19,8 +19,11 @@
   },
   "homepage": "https://github.com/nefimoroni2010-bit/DPFS_hector_dauma#readme",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
     "ejs": "^7.0.2",
     "express": "^5.3.0",
+    "express-session": "^1.19.0",
     "method-override": "^3.0.0",
     "multer": "^2.5.0",
     "remixicon": "^4.9.1"

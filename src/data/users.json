@@ -16,5 +16,14 @@
     "password": "hashed_password_456",
     "category": "user",
     "image": "logo-blanco.jpeg"
+  },
+  {
+    "id": 3,
+    "firstName": "GABRIEL",
+    "lastName": "Dauma",
+    "email": "nefimoroni2010@gmail.com",
+    "password": "$2b$10$ADuB61a0f08iSDEXqoe9m.9AbDmB6J9Jbr8yzXs/ag8GfA3jGgXUW",
+    "category": "user",
+    "image": "user-1796410323345.jpg"
   }
 ]
