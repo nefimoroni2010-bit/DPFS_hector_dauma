@@ -9,42 +9,16 @@
         <p class="section-subtitle">Consolas, videojuegos, flasheos y mantenimiento profesional</p>
 
         <section class="cards">
-            <div class="service-item">
-                <img src="/assets/img/consolas2.jpg" alt="Consola Retro" class="img-service">
-                <h2>Consola Retro Arcade</h2>
-                <p>Más de 10.000 juegos clásicos con 2 joysticks inalámbricos.</p>
-                <span class="precio-tag">$ 65.000</span>
-                <a href="/products/detail" class="btn-gamer">Ver Detalle</a>
-            </div>
-
-            <div class="service-item">
-                <img src="/assets/img/service3.jpg" alt="Service PS4" class="img-service">
-                <h2>Limpieza Profunda PS4</h2>
-                <p>Cambio de pasta térmica y limpieza completa de disipadores.</p>
-                <span class="precio-tag">$ 25.000</span>
-                <a href="/products/detail" class="btn-gamer">Ver Detalle</a>
-            </div>
-
-            <div class="service-item">
-                <img src="/assets/img/flasheos1.jpg" alt="Flasheo Consolas" class="img-service">
-                <h2>Flasheo + Pack Juegos</h2>
-                <p>Liberación en 24 hs sin abrir la consola + instructivos.</p>
-                <span class="precio-tag">$ 30.000</span>
-                <a href="/products/detail" class="btn-gamer">Ver Detalle</a>
-            </div>
-
-            <div class="service-item">
-                <img src="/assets/img/joystik-despues.jpeg" alt="Reparacion Drift" class="img-service">
-                <h2>Reparación de Drift</h2>
-                <p>Cambio de módulos analógicos para mandos PS5 / Xbox Series.</p>
-                <span class="precio-tag">$ 18.000</span>
-                <a href="/products/detail" class="btn-gamer">Ver Detalle</a>
-            </div>
+            <% products.forEach(product => { %>
+                <div class="service-item">
+                    <img src="/assets/img/<%= product.image %>" alt="<%= product.name %>" class="img-service">
+                    <h2><%= product.name %></h2>
+                    <p><%= product.description %></p>
+                    <span class="precio-tag">$ <%= Number(product.price || 0).toLocaleString('es-AR') %></span>
+                    <a href="/products/<%= product.id %>" class="btn-gamer">Ver Detalle</a>
+                </div>
+            <% }) %>
         </section>
-
-        <div style="text-align: center; margin-top: 20px;">
-            <a href="/products/edit" class="btn-secundario"><i class="ri-edit-line"></i> Modo Admin: Editar un Producto</a>
-        </div>
     </main>
 
     <%- include('../partials/footer') %>

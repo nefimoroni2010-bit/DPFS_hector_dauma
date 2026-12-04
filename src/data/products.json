@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "name": "Consola Retro Arcade + 10.000 Juegos",
+    "description": "Incluye 2 joysticks inalámbricos estilo clásico, conexión directa HDMI Full HD y garantía escrita de 6 meses.",
+    "image": "consolas2.jpg",
+    "category": "Consolas",
+    "colors": "Negro / Clásico",
+    "price": 65000
+  },
+  {
+    "id": 2,
+    "name": "Limpieza Profunda + Pasta Térmica PS4",
+    "description": "Remoción de polvo extremo, limpieza de disipador y cambio de pasta térmica de alta conductividad.",
+    "image": "service3.jpg",
+    "category": "Servicio Técnico",
+    "colors": "Todos los modelos PS4",
+    "price": 25000
+  },
+  {
+    "id": 3,
+    "name": "Flasheo de Consola + Pack de Juegos",
+    "description": "Liberación en 24 hs sin abrir la consola + pack de juegos a elección e instructivos paso a paso.",
+    "image": "flasheos1.jpg",
+    "category": "Flasheos",
+    "colors": "PS3 / PS4 / Switch / PSP",
+    "price": 30000
+  },
+  {
+    "id": 4,
+    "name": "Reparación de Drift en Joysticks",
+    "description": "Cambio de módulos analógicos originales en mandos de PS5 / Xbox Series para recuperar precisión.",
+    "image": "joystik-despues.jpeg",
+    "category": "Servicio Técnico",
+    "colors": "Blanco / Negro",
+    "price": 18000
+  },
+  {
+    "id": 5,
+    "name": "Consola Retro Gamer Pro",
+    "description": "Contiene 2 joystick y 2 juegos garantía 6 meses",
+    "image": "prod-1796361759124.jpg",
+    "category": "Consolas",
+    "colors": "Edición Limitada",
+    "price": 100029
+  }
+]

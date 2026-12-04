@@ -1,44 +1,45 @@
 <!DOCTYPE html>
 <html lang="es">
-<%- include('../partials/head', { title: 'Editar Producto | Insert Coin' }) %>
+<%- include('../partials/head', { title: 'Editar: ' + product.name }) %>
 <body>
     <%- include('../partials/header') %>
 
     <main class="page-container">
         <div class="auth-box" style="max-width: 600px;">
-            <h2><i class="ri-edit-box-line"></i> Editar Producto Existente</h2>
-            <form action="/products" method="POST" enctype="multipart/form-data">
+            <h2><i class="ri-edit-box-line"></i> Editar Producto</h2>
+            <form action="/products/<%= product.id %>?_method=PUT" method="POST" enctype="multipart/form-data">
                 <div class="form-group">
                     <label for="name">Nombre del producto</label>
-                    <input type="text" id="name" name="name" value="Consola Retro Arcade + 10.000 Juegos" required>
+                    <input type="text" id="name" name="name" value="<%= product.name %>" required>
                 </div>
 
                 <div class="form-group">
                     <label for="description">Descripción</label>
-                    <input type="text" id="description" name="description" value="Incluye 2 joysticks inalámbricos y conexión HDMI Full HD." required>
+                    <input type="text" id="description" name="description" value="<%= product.description %>" required>
                 </div>
 
                 <div class="form-group">
                     <label for="category">Categoría</label>
-                    <input type="text" id="category" name="category" value="Consolas" required>
+                    <input type="text" id="category" name="category" value="<%= product.category %>" required>
                 </div>
 
                 <div class="form-group">
                     <label for="colors">Colores o Modelos</label>
-                    <input type="text" id="colors" name="colors" value="Negro / Clásico">
+                    <input type="text" id="colors" name="colors" value="<%= product.colors %>">
                 </div>
 
                 <div class="form-group">
                     <label for="price">Precio ($)</label>
-                    <input type="text" id="price" name="price" value="65000" required>
+                    <input type="number" id="price" name="price" value="<%= product.price %>" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="image">Cambiar imagen (opcional)</label>
+                    <label for="image">Cambiar imagen (opcional - actual: <%= product.image %>)</label>
                     <input type="file" id="image" name="image" accept="image/*">
                 </div>
 
-                <button type="submit" class="btn-gamer" style="width: 100%; margin-top: 10px;">Actualizar Producto</button>
+                <button type="submit" class="btn-gamer" style="width: 100%; margin-top: 10px;">Guardar Cambios</button>
+                <a href="/products/<%= product.id %>" class="btn-secundario" style="display: block; text-align: center; margin-top: 10px;">Cancelar</a>
             </form>
         </div>
     </main>

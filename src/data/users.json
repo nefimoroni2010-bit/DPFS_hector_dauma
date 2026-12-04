@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "firstName": "Héctor",
+    "lastName": "Dauma",
+    "email": "admin@insertcoin.com",
+    "password": "hashed_password_123",
+    "category": "admin",
+    "image": "logo-blanco.jpeg"
+  },
+  {
+    "id": 2,
+    "firstName": "Lucas",
+    "lastName": "Gómez",
+    "email": "lucas.gamer@gmail.com",
+    "password": "hashed_password_456",
+    "category": "user",
+    "image": "logo-blanco.jpeg"
+  }
+]
