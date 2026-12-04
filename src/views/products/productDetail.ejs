@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+    <%- include('../partials/head', { title: 'Detalle de Producto | Insert Coin' }) %>
+
+<body>
+    <%- include('../partials/header') %>
+   
+
+    <main class="page-container">
+        <div class="detail-card">
+            <div class="detail-img-box">
+                <img src="/assets/img/consolas2.jpg" alt="Consola Retro Arcade">
+                <div class="detail-thumbs">
+                    <img src="/assets/img/consolas2.jpg" alt="Vista 1">
+                    <img src="/assets/img/cons-retro.jpg" alt="Vista 2">
+                    <img src="/assets/img/flasheos1.jpg" alt="Vista 3">
+                </div>
+            </div>
+
+            <div class="detail-info">
+                <h2>Consola Retro Arcade + 10.000 Juegos</h2>
+                <span class="detail-price">$ 65.000</span>
+                <p class="detail-cuotas"><i class="ri-bank-card-line"></i> 3 cuotas sin interés o 15% OFF en efectivo</p>
+                
+                <div class="qty-selector">
+                    <span>Cantidad:</span>
+                    <button type="button">-</button>
+                    <span>1</span>
+                    <button type="button">+</button>
+                </div>
+
+                <a href="/products/Cart" class="btn-gamer"><i class="ri-shopping-cart-2-line"></i> Agregar al Carrito</a>
+                <a href="/products" class="btn-secundario" style="margin-left: 10px;">Volver</a>
+
+                <div class="detail-specs">
+                    <h3>Características principales:</h3>
+                    <ul>
+                        <li>Incluye 2 joysticks inalámbricos estilo clásico.</li>
+                        <li>Más de 10.000 títulos preinstalados (PS1, Sega, Family, Arcade, SNES).</li>
+                        <li>Conexión directa HDMI Full HD lista para jugar.</li>
+                        <li>Garantía escrita de 6 meses por Insert Coin San Isidro.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+      <%- include('../partials/footer') %>
+    
+</body>
+</html>

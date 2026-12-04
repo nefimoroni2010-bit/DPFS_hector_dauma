@@ -1,46 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-     <meta charset="UTF-8">
-     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <!-- Titulo de la wueb -->
-     <title>Insert Coin San Isidro</title>
-     <!-- Esta es la importación de nuestro archivo CSS -->
-     <link rel="stylesheet" href="../styles/style.css">
-     <!-- https://v2.boxicons.com/usage -->
-     <!-- boxicons -->
-     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-     
-      <!-- remixicon -->
-      <!-- https://remixicon.com/ -->
-     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet"/>
 
-      <!-- https://fonts.google.com/selection/embed -->
-     <link rel="preconnect" href="https://fonts.googleapis.com">
-     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-     <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Goldman:wght@400;700&family=Oleo+Script:wght@400;700&family=Oswald:wght@200..700&family=Oxanium:wght@200..800&display=swap" rel="stylesheet">
-</head>
+<%- include('./partials/head', { title: 'Inicio | Insert Coin San Isidro' }) %>
+
 
 <body> 
 
-<header>
-    <div class="logo-container">
-        <img src="../assets/img/logo-blanco.jpeg" alt="logo insert coin san isidro" class="logo-image">
-    <h1>Insert Coin San Isidro</h1>
-    </div>
-    <nav>
-    <input type="checkbox" id="menu-check" class="menu-check">
-      <label for="menu-check" class="menu-burger"><i class="ri-menu-fold-4-fill"></i></label>
-       <ul class="nav-menu">
-          <li><a href="index.html">Inicio</a></li>
-          <li><a href="productDetail.html">Tienda / Productos</a></li>
-          <li><a href="login.html">Ingresar</a></li>
-          <li><a href="register.html">Registro</a></li>
-          <li><a href="productCart.html"><i class="ri-shopping-cart-2-line"></i> Carrito (2)</a></li>
-       </ul>
-
-    </nav>
-</header>
+    <%- include('./partials/header') %>
+>
 
 <section class="hero">
    <div class="hero-text">
@@ -55,21 +22,21 @@
       </div>
    </div>
    <div class="hero-img">  
-      <img src="../assets/img/portada3.jpg" alt="fotoportada" class="img-hero">
+      <img src="/assets/img/portada3.jpg" alt="fotoportada" class="img-hero">
    </div>
   
 </section>
 
 <section class="cards" id="servicios"> 
     <div class="service-item">
-        <img src="../assets/img/service3.jpg" alt="service" class="img-service">
+        <img src="/assets/img/service3.jpg" alt="service" class="img-service">
         <div class="servicio-card service">
         <h2>Service y Reparaciones</h2>
         <p>Ofrecemos servicio de Mantenimiento y reparaciones de tus Equipos </p>
         </div>
     </div>
     <div class="service-item">
-        <img src="../assets/img/consolas2.jpg" alt="consolas" class="img-service">
+        <img src="/assets/img/consolas2.jpg" alt="consolas" class="img-service">
         <div class="servicio-card consolas">
         <h2>Consolas</h2>
         <h3>Consolas Retro</h3>
@@ -78,7 +45,7 @@
         </div>
     </div>
     <div class="service-item">
-        <img src="../assets/img/flasheos1.jpg" alt="flasheos" class="img-service">
+        <img src="/assets/img/flasheos1.jpg" alt="flasheos" class="img-service">
         <div class="servicio-card flasheos">
         <h2>Flasheamos tu Consola Todos los Modelos</h2>
         <h3>Sin Abrir la Consola</h3>
@@ -89,7 +56,7 @@
         </div>
     </div>
     <div class="service-item destacado">
-        <img src="../assets/img/envios2.jpg" alt="envios" class="img-service">
+        <img src="/assets/img/envios2.jpg" alt="envios" class="img-service">
         <div class="servicio-card envios">
         <h2>Envios a todo el Pais</h2>
         <p>Hacemos envios a todo el Pais, CABA y Z. Norte por Moto.</p>
@@ -104,8 +71,8 @@
 
     <div class="video-card">
         <div class="video-wrapper">
-            <video controls preload="metadata"poster="../assets/img/consola-antes.jpeg">
-                <source src="../assets/video/pasta-termica.mp4" type="video/mp4">
+            <video controls preload="metadata"poster="/assets/img/consola-antes.jpeg">
+                <source src="/assets/video/pasta-termica.mp4" type="video/mp4">
                 Tu navegador no soporta el elemento de video.
             </video>
         </div> 
@@ -115,8 +82,8 @@
 
     <div class="video-card">
          <div class="video-wrapper">
-            <video controls preload="metadata" poster="../assets/img/cons-retro.jpg">
-                <source src="../assets/video/consola-retro.mp4" type="video/mp4">
+            <video controls preload="metadata" poster="/assets/img/cons-retro.jpg">
+                <source src="/assets/video/consola-retro.mp4" type="video/mp4">
                 Tu navegador no soporta el elemento de video.
             </video>
         </div> 
@@ -135,15 +102,15 @@
             <div class ="gallery-card">
                 <div class="images-container">
                     <div class="image-box slider">
-                        <img src="../assets/img/consola-antes.jpeg" alt="consola antes">
-                        <img src="../assets/img/placa-antes.jpeg" alt="placa antes">
-                        <img src="../assets/img/placa2-antes.jpeg" alt="placa2 antes">
+                        <img src="/assets/img/consola-antes.jpeg" alt="consola antes">
+                        <img src="/assets/img/placa-antes.jpeg" alt="placa antes">
+                        <img src="/assets/img/placa2-antes.jpeg" alt="placa2 antes">
                         <span class="badge bad">Antes</span>
                     </div>
                     <div class="image-box slider">
-                        <img src="../assets/img/consola-despues.jpeg" alt="consola despues">
-                        <img src="../assets/img/placa-despues.jpeg" alt="placa despues">
-                        <img src="../assets/img/placa2-despues.jpeg" alt="placa2 despues">
+                        <img src="/assets/img/consola-despues.jpeg" alt="consola despues">
+                        <img src="/assets/img/placa-despues.jpeg" alt="placa despues">
+                        <img src="/assets/img/placa2-despues.jpeg" alt="placa2 despues">
                         <span class="badge good">Despues</span>
                     </div>
                 </div>
@@ -156,11 +123,11 @@
             <div class="gallery-card">
                 <div class="images-container">
                     <div class="image-box">
-                        <img src="../assets/img/joystik-antes.jpeg" alt="joystick antes">
+                        <img src="/assets/img/joystik-antes.jpeg" alt="joystick antes">
                         <span class="badge bad">Antes</span>
                     </div>
                     <div class="image-box">
-                        <img src="../assets/img/joystik-despues.jpeg" alt="joystik despues">
+                        <img src="/assets/img/joystik-despues.jpeg" alt="joystik despues">
                         <span class="badge good">Despues</span>
                     </div>
                 </div>
@@ -298,6 +265,7 @@
 
 </script>
 
+ <%- include('./partials/footer') %>
 
 </body>
 </html>
