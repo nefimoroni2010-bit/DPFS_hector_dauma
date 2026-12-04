@@ -39,3 +39,36 @@
 
 ## 🔴 Dejar de hacer
 * Dejar archivos sueltos o rutas relativas desactualizadas al reorganizar carpetas.
+
+---
+
+# 🌟 Retrospectiva - Sprint 4 (Dinámica Estrella de Mar)
+
+## 🟢 Comenzar a hacer
+* Validar y sanitizar los datos numéricos y de formularios antes de guardarlos en los archivos JSON.
+* Probar el ciclo completo de cada funcionalidad (crear, leer, editar, borrar) apenas se implementa.
+
+## 🔵 Hacer más
+* Reutilizar la estructura de carpetas, rutas y controladores que ya funcionó bien en productos para aplicarla a usuarios.
+* Mantener el tablero Kanban actualizado en tiempo real.
+
+## 🟡 Continuar haciendo
+* Trabajar de forma modular con Express, EJS y partials compartidos.
+* Hacer commits frecuentes y verificar cada subida en GitHub.
+
+## 🟠 Hacer menos
+* Depender de enlaces externos inestables para recursos críticos como íconos o fuentes.
+
+## 🔴 Dejar de hacer
+* Dejar código HTML antiguo duplicado dentro de las vistas `.ejs` al migrar componentes.
+
+
+
+
+
+
+
+
+
+
+
