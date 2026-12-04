@@ -17,3 +17,25 @@
 
 ## 🔴 Dejar de hacer
 * Trabajar en carpetas locales aisladas fuera del repositorio oficial clonado en GitHub.
+
+---
+
+# 🌟 Retrospectiva - Sprint 2 (Dinámica Estrella de Mar)
+
+## 🟢 Comenzar a hacer
+* Probar todas las rutas y enlaces en el navegador antes de realizar cada commit.
+* Modularizar el código pensando en la reutilización de componentes (Express + EJS).
+
+## 🔵 Hacer más
+* Mantener la consistencia visual entre todas las vistas usando la misma hoja de estilos y estructura base.
+* Apoyarnos en el tablero Kanban para visualizar el progreso diario.
+
+## 🟡 Continuar haciendo
+* Trabajar de forma ordenada dentro del repositorio clonado en VS Code usando comandos de Git.
+* Aplicar diseño responsive desde el inicio para celulares, tablets y escritorio.
+
+## 🟠 Hacer menos
+* Duplicar bloques largos de código HTML (como `<head>`, `<header>` y `<footer>`) en cada página nueva.
+
+## 🔴 Dejar de hacer
+* Dejar archivos sueltos o rutas relativas desactualizadas al reorganizar carpetas.
