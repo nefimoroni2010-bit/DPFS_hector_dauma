@@ -11,7 +11,9 @@
             </div>
 
             <div class="detail-info">
-                <span style="color: #b076eb; font-size: 0.9rem; text-transform: uppercase;"><%= product.category %></span>
+                <span style="color: #b076eb; font-size: 0.9rem; text-transform: uppercase;">
+                    <%= product.category ? product.category.name : 'General' %>
+                </span>
                 <h2><%= product.name %></h2>
                 <span class="detail-price">$ <%= Number(product.price || 0).toLocaleString('es-AR') %></span>
                 <p class="detail-cuotas"><i class="ri-bank-card-line"></i> 3 cuotas sin interés o 15% OFF en efectivo</p>

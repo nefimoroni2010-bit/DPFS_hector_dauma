@@ -1,28 +1,33 @@
-const fs = require('fs');
-const path = require('path');
+const db = require('../database/models');
 
-const usersFilePath = path.join(__dirname, '../data/users.json');
-
-function userLoggedMiddleware(req, res, next) {
+async function userLoggedMiddleware(req, res, next) {
     res.locals.isLogged = false;
 
-    const emailInCookie = req.cookies.userEmail;
-    if (emailInCookie && !req.session.userLogged) {
-        const users = JSON.parse(fs.readFileSync(usersFilePath, 'utf-8'));
-        const userFromCookie = users.find(u => u.email === emailInCookie);
+    try {
+        const emailInCookie = req.cookies.userEmail;
+        if (emailInCookie && !req.session.userLogged) {
+            const userFromCookie = await db.User.findOne({
+                where: { email: emailInCookie },
+                include: [{ association: 'category' }]
+            });
 
-        if (userFromCookie) {
-            delete userFromCookie.password;
-            req.session.userLogged = userFromCookie;
+            if (userFromCookie) {
+                const plainUser = userFromCookie.get({ plain: true });
+                delete plainUser.password;
+                req.session.userLogged = plainUser;
+            }
         }
-    }
 
-    if (req.session.userLogged) {
-        res.locals.isLogged = true;
-        res.locals.userLogged = req.session.userLogged;
+        if (req.session.userLogged) {
+            res.locals.isLogged = true;
+            res.locals.userLogged = req.session.userLogged;
+        }
+    } catch (error) {
+        console.error('Error en userLoggedMiddleware:', error);
     }
 
     next();
 }
 
 module.exports = userLoggedMiddleware;
+

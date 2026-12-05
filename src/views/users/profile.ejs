@@ -8,16 +8,16 @@
         <div class="auth-box" style="max-width: 550px; text-align: center;">
             <img src="/assets/img/users/<%= user.image %>" alt="Foto de perfil" style="width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 3px solid #8a2be2; margin-bottom: 15px; box-shadow: 0 0 15px rgba(138, 43, 226, 0.5);">
             
-            <h2>¡Hola, <%= user.firstName %> <%= user.lastName %>!</h2>
+            <h2>¡Hola, <%= user.first_name %> <%= user.last_name %>!</h2>
             <p style="color: #b5b5b5; margin-bottom: 20px;"><i class="ri-mail-line"></i> <%= user.email %></p>
 
             <div style="background-color: #14121f; border: 1px solid #3d355a; border-radius: 10px; padding: 15px; margin-bottom: 25px;">
-                <span style="color: #25d366; font-weight: bold;"><i class="ri-shield-user-line"></i> Estado: Sesión Activa (<%= user.category.toUpperCase() %>)</span>
+                <span style="color: #25d366; font-weight: bold;"><i class="ri-shield-user-line"></i> Rol en MySQL: <%= user.category ? user.category.name.toUpperCase() : 'USER' %></span>
             </div>
 
-            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
                 <a href="/products" class="btn-gamer"><i class="ri-store-2-line"></i> Ir a la Tienda</a>
-                <a href="/products/create" class="btn-secundario"><i class="ri-add-circle-line"></i> Cargar Producto</a>
+                <a href="/users/edit" class="btn-secundario" style="border-color: #ffc107; color: #ffc107;"><i class="ri-user-settings-line"></i> Editar Perfil</a>
                 <a href="/users/logout" class="btn-secundario" style="border-color: #ff4d6d; color: #ff4d6d;"><i class="ri-logout-box-line"></i> Cerrar Sesión</a>
             </div>
         </div>

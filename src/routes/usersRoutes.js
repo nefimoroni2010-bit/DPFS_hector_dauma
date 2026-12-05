@@ -28,6 +28,8 @@ router.post('/login', usersController.processLogin);
 
 // Rutas solo para usuarios logueados (si no estás logueado, redirigen al login)
 router.get('/profile', authMiddleware, usersController.profile);
+router.get('/edit', authMiddleware, usersController.edit);
+router.put('/edit', authMiddleware, upload.single('avatar'), usersController.update);
 router.get('/logout', usersController.logout);
 
 module.exports = router;
