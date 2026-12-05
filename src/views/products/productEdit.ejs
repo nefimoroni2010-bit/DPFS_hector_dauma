@@ -7,20 +7,26 @@
     <main class="page-container">
         <div class="auth-box" style="max-width: 600px;">
             <h2><i class="ri-edit-box-line"></i> Editar Producto</h2>
-            <form action="/products/<%= product.id %>?_method=PUT" method="POST" enctype="multipart/form-data">
+            <form id="productForm" action="/products/<%= product.id %>?_method=PUT" method="POST" enctype="multipart/form-data" novalidate>
                 <div class="form-group">
-                    <label for="name">Nombre del producto</label>
-                    <input type="text" id="name" name="name" value="<%= product.name %>" required>
+                    <label for="name">Nombre del producto (mínimo 5 caracteres)</label>
+                    <input type="text" id="name" name="name" value="<%= product.name %>">
+                    <small id="err-name" style="color: #ff4d6d;"><%= locals.errors && errors.name ? errors.name.msg : '' %></small>
                 </div>
 
                 <div class="form-group">
-                    <label for="description">Descripción</label>
-                    <input type="text" id="description" name="description" value="<%= product.description %>" required>
+                    <label for="description">Descripción (mínimo 20 caracteres)</label>
+                    <input type="text" id="description" name="description" value="<%= product.description %>">
+                    <small id="err-description" style="color: #ff4d6d;"><%= locals.errors && errors.description ? errors.description.msg : '' %></small>
                 </div>
 
                 <div class="form-group">
-                    <label for="category">Categoría</label>
-                    <input type="text" id="category" name="category" value="<%= product.category %>" required>
+                    <label for="category_id">Categoría</label>
+                    <select id="category_id" name="category_id" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #3d355a; background: #14121f; color: #fff;">
+                        <% categories.forEach(cat => { %>
+                            <option value="<%= cat.id %>" <%= product.category_id == cat.id ? 'selected' : '' %>><%= cat.name %></option>
+                        <% }) %>
+                    </select>
                 </div>
 
                 <div class="form-group">
@@ -30,12 +36,14 @@
 
                 <div class="form-group">
                     <label for="price">Precio ($)</label>
-                    <input type="number" id="price" name="price" value="<%= product.price %>" required>
+                    <input type="number" id="price" name="price" value="<%= product.price %>">
+                    <small id="err-price" style="color: #ff4d6d;"><%= locals.errors && errors.price ? errors.price.msg : '' %></small>
                 </div>
 
                 <div class="form-group">
-                    <label for="image">Cambiar imagen (opcional - actual: <%= product.image %>)</label>
+                    <label for="image">Cambiar imagen (actual: <%= product.image %>)</label>
                     <input type="file" id="image" name="image" accept="image/*">
+                    <small id="err-image" style="color: #ff4d6d;"><%= locals.errors && errors.image ? errors.image.msg : '' %></small>
                 </div>
 
                 <button type="submit" class="btn-gamer" style="width: 100%; margin-top: 10px;">Guardar Cambios</button>
@@ -44,6 +52,7 @@
         </div>
     </main>
 
+    <script src="/js/validations.js"></script>
     <%- include('../partials/footer') %>
 </body>
 </html>

@@ -1,4 +1,5 @@
 const bcrypt = require('bcryptjs');
+const { validationResult } = require('express-validator');
 const db = require('../database/models');
 
 const usersController = {
@@ -7,23 +8,15 @@ const usersController = {
     },
 
     processRegister: async (req, res) => {
-        try {
-            if (req.body.password !== req.body.confirmPassword) {
-                return res.render('users/register', {
-                    error: 'Las contraseñas no coinciden. Verificá ambos campos.'
-                });
-            }
-
-            const emailExists = await db.User.findOne({
-                where: { email: req.body.email }
+        const errors = validationResult(req);
+        if (!errors.isEmpty()) {
+            return res.render('users/register', {
+                errors: errors.mapped(),
+                oldData: req.body
             });
+        }
 
-            if (emailExists) {
-                return res.render('users/register', {
-                    error: 'Este correo electrónico ya está registrado.'
-                });
-            }
-
+        try {
             await db.User.create({
                 first_name: req.body.nombre,
                 last_name: req.body.apellido,
@@ -45,6 +38,14 @@ const usersController = {
     },
 
     processLogin: async (req, res) => {
+        const errors = validationResult(req);
+        if (!errors.isEmpty()) {
+            return res.render('users/login', {
+                errors: errors.mapped(),
+                oldData: req.body
+            });
+        }
+
         try {
             const userToLogin = await db.User.findOne({
                 where: { email: req.body.email },
@@ -65,7 +66,8 @@ const usersController = {
             }
 
             return res.render('users/login', {
-                error: 'Credenciales inválidas: email o contraseña incorrectos.'
+                errors: { email: { msg: 'Credenciales inválidas: email o contraseña incorrectos' } },
+                oldData: req.body
             });
         } catch (error) {
             console.error(error);
@@ -79,14 +81,12 @@ const usersController = {
         });
     },
 
-    // Formulario de edición de usuario
     edit: (req, res) => {
         res.render('users/userEdit', {
             user: req.session.userLogged
         });
     },
 
-    // Actualizar datos del usuario en MySQL
     update: async (req, res) => {
         try {
             const currentUser = req.session.userLogged;
@@ -122,4 +122,5 @@ const usersController = {
 };
 
 module.exports = usersController;
+
 

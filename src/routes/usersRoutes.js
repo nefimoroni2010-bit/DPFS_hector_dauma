@@ -6,8 +6,9 @@ const multer = require('multer');
 const usersController = require('../controllers/usersController');
 const guestMiddleware = require('../middlewares/guestMiddleware');
 const authMiddleware = require('../middlewares/authMiddleware');
+const validateRegisterMiddleware = require('../middlewares/validateRegisterMiddleware');
+const validateLoginMiddleware = require('../middlewares/validateLoginMiddleware');
 
-// Configuración de Multer para avatares de usuarios
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
         cb(null, path.join(__dirname, '../../public/assets/img/users'));
@@ -17,16 +18,27 @@ const storage = multer.diskStorage({
         cb(null, uniqueName);
     }
 });
-const upload = multer({ storage });
 
-// Rutas solo para huéspedes (si ya estás logueado, redirigen al perfil)
+const upload = multer({
+    storage,
+    fileFilter: (req, file, cb) => {
+        const accepted = ['.jpg', '.jpeg', '.png', '.gif'];
+        const ext = path.extname(file.originalname).toLowerCase();
+        if (accepted.includes(ext)) {
+            cb(null, true);
+        } else {
+            req.fileValidationError = 'Formato inválido';
+            cb(null, false);
+        }
+    }
+});
+
 router.get('/register', guestMiddleware, usersController.register);
-router.post('/register', upload.single('avatar'), usersController.processRegister);
+router.post('/register', upload.single('avatar'), validateRegisterMiddleware, usersController.processRegister);
 
 router.get('/login', guestMiddleware, usersController.login);
-router.post('/login', usersController.processLogin);
+router.post('/login', validateLoginMiddleware, usersController.processLogin);
 
-// Rutas solo para usuarios logueados (si no estás logueado, redirigen al login)
 router.get('/profile', authMiddleware, usersController.profile);
 router.get('/edit', authMiddleware, usersController.edit);
 router.put('/edit', authMiddleware, upload.single('avatar'), usersController.update);

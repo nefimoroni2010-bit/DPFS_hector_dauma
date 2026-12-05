@@ -1,8 +1,8 @@
 const db = require('../database/models');
 const { Op } = require('sequelize');
+const { validationResult } = require('express-validator');
 
 const productsController = {
-    // 1. Listado de productos + Buscador (?search=...)
     list: async (req, res) => {
         try {
             const search = req.query.search || '';
@@ -22,7 +22,6 @@ const productsController = {
         }
     },
 
-    // 2. Formulario de creación
     create: async (req, res) => {
         try {
             const categories = await db.ProductCategory.findAll();
@@ -33,7 +32,6 @@ const productsController = {
         }
     },
 
-    // 3. Detalle de un producto por ID
     detail: async (req, res) => {
         try {
             const product = await db.Product.findByPk(req.params.id, {
@@ -49,8 +47,17 @@ const productsController = {
         }
     },
 
-    // 4. Acción de creación (POST)
     store: async (req, res) => {
+        const errors = validationResult(req);
+        if (!errors.isEmpty()) {
+            const categories = await db.ProductCategory.findAll();
+            return res.render('products/productCreate', {
+                categories,
+                errors: errors.mapped(),
+                oldData: req.body
+            });
+        }
+
         try {
             await db.Product.create({
                 name: req.body.name,
@@ -67,7 +74,6 @@ const productsController = {
         }
     },
 
-    // 5. Formulario de edición
     edit: async (req, res) => {
         try {
             const product = await db.Product.findByPk(req.params.id);
@@ -82,8 +88,18 @@ const productsController = {
         }
     },
 
-    // 6. Acción de edición (PUT)
     update: async (req, res) => {
+        const errors = validationResult(req);
+        if (!errors.isEmpty()) {
+            const product = await db.Product.findByPk(req.params.id);
+            const categories = await db.ProductCategory.findAll();
+            return res.render('products/productEdit', {
+                product: { ...product.get({ plain: true }), ...req.body },
+                categories,
+                errors: errors.mapped()
+            });
+        }
+
         try {
             const product = await db.Product.findByPk(req.params.id);
             if (product) {
@@ -105,7 +121,6 @@ const productsController = {
         }
     },
 
-    // 7. Acción de borrado (DELETE)
     destroy: async (req, res) => {
         try {
             await db.Product.destroy({
@@ -118,10 +133,10 @@ const productsController = {
         }
     },
 
-    // Vista de Carrito
     cart: (req, res) => {
         res.render('products/productCart');
     }
 };
 
 module.exports = productsController;
+
