@@ -19,7 +19,10 @@
                 <p class="detail-cuotas"><i class="ri-bank-card-line"></i> 3 cuotas sin interés o 15% OFF en efectivo</p>
                 
                 <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
-                    <a href="/products/cart" class="btn-gamer"><i class="ri-shopping-cart-2-line"></i> Agregar al Carrito</a>
+                    <button type="button" onclick="addToCart()" class="btn-gamer" style="border: none; cursor: pointer;">
+                          <i class="ri-shopping-cart-2-line"></i> Agregar al Carrito
+                    </button>
+
                     <a href="/products" class="btn-secundario">Volver al Catálogo</a>
                 </div>
 
@@ -45,6 +48,26 @@
             </div>
         </div>
     </main>
+<script>
+    function addToCart() {
+        const product = {
+            id: <%= product.id %>,
+            name: "<%= product.name.replace(/"/g, '\\"') %>",
+            price: <%= Number(product.price) %>,
+            image: "<%= product.image %>",
+            qty: 1
+        };
+        const cart = JSON.parse(localStorage.getItem('insertCoinCart')) || [];
+        const existing = cart.find(item => item.id === product.id);
+        if (existing) {
+            existing.qty += 1;
+        } else {
+            cart.push(product);
+        }
+        localStorage.setItem('insertCoinCart', JSON.stringify(cart));
+        window.location.href = '/products/cart';
+    }
+</script>
 
     <%- include('../partials/footer') %>
 </body>

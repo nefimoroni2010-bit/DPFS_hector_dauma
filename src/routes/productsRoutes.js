@@ -5,6 +5,7 @@ const multer = require('multer');
 const productsController = require('../controllers/productsController');
 const authMiddleware = require('../middlewares/authMiddleware');
 const validateProductMiddleware = require('../middlewares/validateProductMiddleware');
+const adminMiddleware = require('../middlewares/adminMiddleware');
 
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
@@ -31,12 +32,13 @@ const upload = multer({
 });
 
 router.get('/', productsController.list);
-router.get('/create', authMiddleware, productsController.create);
+router.get('/create', authMiddleware, adminMiddleware, productsController.create);
 router.get('/cart', productsController.cart);
 router.get('/:id', productsController.detail);
-router.post('/', authMiddleware, upload.single('image'), validateProductMiddleware, productsController.store);
-router.get('/:id/edit', authMiddleware, productsController.edit);
-router.put('/:id', authMiddleware, upload.single('image'), validateProductMiddleware, productsController.update);
-router.delete('/:id', authMiddleware, productsController.destroy);
+router.post('/', authMiddleware, adminMiddleware, upload.single('image'), validateProductMiddleware, productsController.store);
+router.get('/:id/edit', authMiddleware, adminMiddleware, productsController.edit);
+router.put('/:id', authMiddleware, adminMiddleware, upload.single('image'), validateProductMiddleware, productsController.update);
+router.delete('/:id', authMiddleware, adminMiddleware, productsController.destroy);
+
 
 module.exports = router;

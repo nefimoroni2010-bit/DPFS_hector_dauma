@@ -1,65 +1,163 @@
 <!DOCTYPE html>
 <html lang="es">
-    <%- include('../partials/head', { title: 'Carrito de Compras | Insert Coin San Isidro' }) %>
-
+<%- include('../partials/head', { title: 'Carrito de Compras | Insert Coin San Isidro' }) %>
 <body>
     <%- include('../partials/header') %>
 
-
     <main class="page-container">
         <h2 class="section-title" style="text-align: left; margin-bottom: 25px;">Tu Carrito de Compras</h2>
-        
-        <div class="cart-layout">
-            <div class="cart-items">
-                <div class="cart-item">
-                    <img src="/assets/img/consolas2.jpg" alt="Consola Retro">
-                    <div class="cart-item-info">
-                        <h3>Consola Retro Arcade + 10.000 Juegos</h3>
-                        <span class="precio-tag" style="margin: 0; font-size: 1.1rem;">$ 65.000</span>
-                    </div>
-                    <div class="qty-selector" style="margin: 0;">
-                        <button type="button">-</button>
-                        <span>1</span>
-                        <button type="button">+</button>
-                    </div>
-                    <button type="button" class="cart-delete" title="Eliminar"><i class="ri-delete-bin-6-line"></i></button>
-                </div>
 
-                <div class="cart-item">
-                    <img src="/assets/img/service3.jpg" alt="Service PS4">
-                    <div class="cart-item-info">
-                        <h3>Limpieza Profunda + Pasta Térmica PS4</h3>
-                        <span class="precio-tag" style="margin: 0; font-size: 1.1rem;">$ 25.000</span>
-                    </div>
-                    <div class="qty-selector" style="margin: 0;">
-                        <button type="button">-</button>
-                        <span>1</span>
-                        <button type="button">+</button>
-                    </div>
-                    <button type="button" class="cart-delete" title="Eliminar"><i class="ri-delete-bin-6-line"></i></button>
-                </div>
-            </div>
+        <div class="cart-layout">
+            <div class="cart-items" id="cartItemsContainer"></div>
 
             <div class="cart-summary">
                 <h3>Resumen de Compra</h3>
+
                 <div class="summary-row">
-                    <span>Subtotal (2 productos)</span>
-                    <span>$ 90.000</span>
+                    <span>Subtotal (<span id="totalQty">0</span> productos)</span>
+                    <span id="subtotalAmount">$ 0</span>
                 </div>
-                <div class="summary-row">
-                    <span>Envío (Zona Norte / CABA)</span>
-                    <span style="color: #25d366;">Gratis</span>
+
+                <div style="margin: 15px 0; padding: 15px; background: #14121f; border-radius: 8px; border: 1px solid #3d355a;">
+                    <label style="display: block; margin-bottom: 10px; font-weight: bold; color: #b076eb;">
+                        <i class="ri-truck-line"></i> Modalidad de Entrega
+                    </label>
+                    <select id="deliveryType" onchange="toggleShippingAddress()" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #3d355a; background: #1e1b2e; color: #fff; margin-bottom: 10px;">
+                        <option value="retiro">Retiro por Local (San Isidro) - Gratis</option>
+                        <option value="envio">Envío a Domicilio (Zona Norte / CABA)</option>
+                    </select>
+
+                    <div id="shippingAddressBox" style="display: none; margin-top: 10px;">
+                        <label for="shippingAddress" style="display: block; font-size: 0.85rem; margin-bottom: 5px; color: #b5b5b5;">
+                            Dirección completa y Localidad *
+                        </label>
+                        <input type="text" id="shippingAddress" placeholder="Ej: Av. Centenario 450, Piso 2, San Isidro" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #3d355a; background: #1e1b2e; color: #fff; margin-bottom: 8px;">
+                        <input type="text" id="shippingNotes" placeholder="Entre calles / Referencias (opcional)" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #3d355a; background: #1e1b2e; color: #fff;">
+                    </div>
                 </div>
+
                 <div class="summary-total">
                     <span>TOTAL</span>
-                    <span>$ 90.000</span>
+                    <span id="totalAmount">$ 0</span>
                 </div>
-                <a href="#" class="btn-gamer" style="width: 100%; margin-bottom: 10px;">Finalizar Compra</a>
-                <a href="/products" class="btn-secundario" style="width: 100%; text-align: center;">Seguir Comprando</a>
+
+                <button type="button" onclick="sendOrderWhatsApp()" class="btn-gamer" style="width: 100%; margin-bottom: 10px; border: none; cursor: pointer; background: #25d366; color: #14121f; font-weight: bold;">
+                    <i class="ri-whatsapp-line"></i> Finalizar Compra por WhatsApp
+                </button>
+                <a href="/products" class="btn-secundario" style="width: 100%; text-align: center; display: block;">Seguir Comprando</a>
             </div>
         </div>
     </main>
-       <%- include('../partials/footer') %>
-    
+
+    <script>
+        // REEMPLAZAR POR EL WHATSAPP REAL DEL NEGOCIO (549 + código de área + número sin 0 ni 15)
+        const WHATSAPP_NUMBER = '5491164856317';
+
+        function getCart() {
+            return JSON.parse(localStorage.getItem('insertCoinCart')) || [];
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem('insertCoinCart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        function toggleShippingAddress() {
+            const type = document.getElementById('deliveryType').value;
+            document.getElementById('shippingAddressBox').style.display = type === 'envio' ? 'block' : 'none';
+        }
+
+        function changeQty(index, delta) {
+            const cart = getCart();
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            saveCart(cart);
+        }
+
+        function removeItem(index) {
+            const cart = getCart();
+            cart.splice(index, 1);
+            saveCart(cart);
+        }
+
+        function renderCart() {
+            const cart = getCart();
+            const container = document.getElementById('cartItemsContainer');
+            let totalQty = 0;
+            let subtotal = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="color: #b5b5b5; padding: 20px;">Tu carrito está vacío. Explorá el catálogo para agregar productos o servicios.</p>';
+                document.getElementById('totalQty').textContent = '0';
+                document.getElementById('subtotalAmount').textContent = '$ 0';
+                document.getElementById('totalAmount').textContent = '$ 0';
+                return;
+            }
+
+            container.innerHTML = cart.map((item, idx) => {
+                totalQty += item.qty;
+                subtotal += item.price * item.qty;
+                return `
+                    <div class="cart-item">
+                        <img src="/assets/img/${item.image}" alt="${item.name}">
+                        <div class="cart-item-info">
+                            <h3>${item.name}</h3>
+                            <span class="precio-tag" style="margin: 0; font-size: 1.1rem;">$ ${(item.price * item.qty).toLocaleString('es-AR')}</span>
+                        </div>
+                        <div class="qty-selector" style="margin: 0;">
+                            <button type="button" onclick="changeQty(${idx}, -1)">-</button>
+                            <span>${item.qty}</span>
+                            <button type="button" onclick="changeQty(${idx}, 1)">+</button>
+                        </div>
+                        <button type="button" onclick="removeItem(${idx})" class="cart-delete" title="Eliminar"><i class="ri-delete-bin-6-line"></i></button>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('totalQty').textContent = totalQty;
+            document.getElementById('subtotalAmount').textContent = '$ ' + subtotal.toLocaleString('es-AR');
+            document.getElementById('totalAmount').textContent = '$ ' + subtotal.toLocaleString('es-AR');
+        }
+
+        function sendOrderWhatsApp() {
+            const cart = getCart();
+            if (cart.length === 0) {
+                alert('Agregá al menos un producto al carrito antes de finalizar.');
+                return;
+            }
+
+            const deliveryType = document.getElementById('deliveryType').value;
+            const address = document.getElementById('shippingAddress').value.trim();
+            const notes = document.getElementById('shippingNotes').value.trim();
+
+            if (deliveryType === 'envio' && address.length < 5) {
+                alert('Por favor ingresá tu dirección y localidad para el envío a domicilio.');
+                document.getElementById('shippingAddress').focus();
+                return;
+            }
+
+            let total = 0;
+            let text = '¡Hola Insert Coin San Isidro! Quiero realizar el siguiente pedido:\n\n';
+            cart.forEach(item => {
+                const lineTotal = item.price * item.qty;
+                total += lineTotal;
+                text += `• ${item.qty}x ${item.name} ($ ${lineTotal.toLocaleString('es-AR')})\n`;
+            });
+
+            text += `\n*Total estimado:* $ ${total.toLocaleString('es-AR')}\n`;
+            if (deliveryType === 'envio') {
+                text += `*Entrega:* Envío a domicilio\n*Dirección:* ${address}`;
+                if (notes) text += `\n*Referencias:* ${notes}`;
+            } else {
+                text += `*Entrega:* Retiro por local (San Isidro)`;
+            }
+
+            window.open(`https://wa.me{WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        renderCart();
+    </script>
+
+    <%- include('../partials/footer') %>
 </body>
 </html>
