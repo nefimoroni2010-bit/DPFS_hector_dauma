@@ -1,50 +1,65 @@
 const db = require('../../database/models');
 
-const usersApiController = {
+const productsApiController = {
     list: async (req, res) => {
         try {
-            const users = await db.User.findAll();
+            const products = await db.Product.findAll({
+                include: [{ association: 'category' }]
+            });
+            const categories = await db.ProductCategory.findAll({
+                include: [{ association: 'products' }]
+            });
+
             const host = `${req.protocol}://${req.get('host')}`;
 
-            const formattedUsers = users.map(user => ({
-                id: user.id,
-                name: `${user.first_name} ${user.last_name}`,
-                email: user.email,
-                detail: `${host}/api/users/${user.id}`
+            const countByCategory = {};
+            categories.forEach(cat => {
+                countByCategory[cat.name] = cat.products.length;
+            });
+
+            const formattedProducts = products.map(prod => ({
+                id: prod.id,
+                name: prod.name,
+                description: prod.description,
+                categories: prod.category ? [prod.category.name] : [],
+                detail: `${host}/api/products/${prod.id}`
             }));
 
             return res.json({
-                count: users.length,
-                users: formattedUsers
+                count: products.length,
+                countByCategory,
+                products: formattedProducts
             });
         } catch (error) {
             console.error(error);
-            return res.status(500).json({ error: 'Error al obtener usuarios' });
+            return res.status(500).json({ error: 'Error al obtener productos' });
         }
     },
 
     detail: async (req, res) => {
         try {
-            const user = await db.User.findByPk(req.params.id, {
-                attributes: { exclude: ['password', 'category_id'] }
+            const product = await db.Product.findByPk(req.params.id, {
+                include: [{ association: 'category' }]
             });
 
-            if (!user) {
-                return res.status(404).json({ error: 'Usuario no encontrado' });
+            if (!product) {
+                return res.status(404).json({ error: 'Producto no encontrado' });
             }
 
             const host = `${req.protocol}://${req.get('host')}`;
-            const userPlain = user.get({ plain: true });
+            const productPlain = product.get({ plain: true });
 
             return res.json({
-                ...userPlain,
-                imageUrl: `${host}/assets/img/users/${user.image}`
+                ...productPlain,
+                categories: product.category ? [product.category.name] : [],
+                imageUrl: `${host}/assets/img/${product.image}`
             });
         } catch (error) {
             console.error(error);
-            return res.status(500).json({ error: 'Error al obtener el detalle del usuario' });
+            return res.status(500).json({ error: 'Error al obtener el detalle del producto' });
         }
     }
 };
 
-module.exports = usersApiController;
+module.exports = productsApiController;
+
