@@ -2,10 +2,12 @@
   "name": "dpfs_hector_dauma",
   "version": "1.0.0",
   "description": "E-commerce de videojuegos, consolas y servicio técnico - Proyecto Integrador Digital House\r # 🕹️ Insert Coin San Isidro",
-  "main": "index.js",
+   "main": "src/app.js",
   "scripts": {
+    "start": "node src/app.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
+
   "repository": {
     "type": "git",
     "url": "git+https://github.com/nefimoroni2010-bit/DPFS_hector_dauma.git"
