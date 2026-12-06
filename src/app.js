@@ -4,6 +4,9 @@ const methodOverride = require('method-override');
 const session = require('express-session');
 const cookies = require('cookie-parser');
 const userLoggedMiddleware = require('./middlewares/userLoggedMiddleware');
+const cors = require('cors');
+const usersApiRoutes = require('./routes/api/usersApiRoutes');
+const productsApiRoutes = require('./routes/api/productsApiRoutes');
 
 const app = express();
 
@@ -15,6 +18,7 @@ app.use('/remixicon', express.static(path.join(__dirname, '../node_modules/remix
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 app.use(methodOverride('_method'));
+app.use(cors());
 
 // Sesiones y Cookies
 app.use(session({
@@ -39,6 +43,8 @@ const usersRoutes = require('./routes/usersRoutes');
 app.use('/', mainRoutes);
 app.use('/products', productsRoutes);
 app.use('/users', usersRoutes);
+app.use('/api/users', usersApiRoutes);
+app.use('/api/products', productsApiRoutes);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
