@@ -109,6 +109,7 @@ const productsController = {
                     image: req.file ? req.file.filename : product.image,
                     colors: req.body.colors,
                     price: Number(String(req.body.price).replace(/[^0-9]/g, '')) || 0,
+                     stock: Number(req.body.stock) || 0,
                     category_id: req.body.category_id || product.category_id
                 }, {
                     where: { id: req.params.id }

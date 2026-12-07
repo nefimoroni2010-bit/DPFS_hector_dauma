@@ -50,24 +50,37 @@
         </div>
     </main>
 <script>
-    function addToCart() {
-        const product = {
-            id: <%= product.id %>,
-            name: "<%= product.name.replace(/"/g, '\\"') %>",
-            price: <%= Number(product.price) %>,
-            image: "<%= product.image %>",
-            qty: 1
-        };
-        const cart = JSON.parse(localStorage.getItem('insertCoinCart')) || [];
-        const existing = cart.find(item => item.id === product.id);
-        if (existing) {
-            existing.qty += 1;
-        } else {
-            cart.push(product);
+     function addToCart() {
+            const maxStock = Number("<%= product.stock %>");
+            if (maxStock <= 0) {
+                alert('Este producto no tiene stock disponible.');
+                return;
+            }
+
+            const product = {
+                id: Number("<%= product.id %>"),
+                name: "<%= product.name.replace(/"/g, '\\"') %>",
+                price: Number("<%= product.price %>"),
+                image: "<%= product.image %>",
+                stock: maxStock,
+                qty: 1
+            };
+
+            const cart = JSON.parse(localStorage.getItem('insertCoinCart')) || [];
+            const existing = cart.find(item => item.id === product.id);
+            if (existing) {
+                if (existing.qty + 1 > maxStock) {
+                    alert(`Solo hay ${maxStock} unidad(es) disponible(s) en stock.`);
+                    return;
+                }
+                existing.qty += 1;
+                existing.stock = maxStock;
+            } else {
+                cart.push(product);
+            }
+            localStorage.setItem('insertCoinCart', JSON.stringify(cart));
+            window.location.href = '/products/cart';
         }
-        localStorage.setItem('insertCoinCart', JSON.stringify(cart));
-        window.location.href = '/products/cart';
-    }
 </script>
 
     <%- include('../partials/footer') %>

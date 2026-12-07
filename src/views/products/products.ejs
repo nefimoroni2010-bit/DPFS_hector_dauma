@@ -15,7 +15,10 @@
                     <h2><%= product.name %></h2>
                     <p><%= product.description %></p>
                     <span class="precio-tag">$ <%= Number(product.price || 0).toLocaleString('es-AR') %></span>
-                    <a href="/products/<%= product.id %>" class="btn-gamer">Ver Detalle</a>
+                     <p style="font-size: 0.85rem; font-weight: bold; color: <%= product.stock > 0 ? '#25d366' : '#ff4d6d' %>; margin: 5px 0 10px 0;">
+                     <%= product.stock > 0 ? 'Stock disponible: ' + product.stock + ' un.' : 'Sin stock' %>
+                     </p>
+                     <a href="/products/<%= product.id %>" class="btn-gamer">Ver Detalle</a>
                 </div>
             <% }) %>
         </section>
