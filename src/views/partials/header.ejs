@@ -10,7 +10,11 @@
             <li><a href="/">Inicio</a></li>
             <li><a href="/products">Tienda</a></li>
             <% if (locals.isLogged) { %>
-                <li><a href="/products/create">Crear Producto</a></li>
+               <% if (locals.isLogged) { %>
+    <% if (locals.userLogged.category_id === 1) { %>
+        <li><a href="/products/create">Crear Producto</a></li>
+    <% } %>
+
                 <li>
                     <a href="/users/profile" style="display: flex; align-items: center; gap: 8px; color: #25d366;">
                         <img src="/assets/img/users/<%= locals.userLogged.image %>" alt="avatar" style="width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1px solid #8a2be2;">
