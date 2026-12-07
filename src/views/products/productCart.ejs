@@ -66,6 +66,7 @@
             const type = document.getElementById('deliveryType').value;
             document.getElementById('shippingAddressBox').style.display = type === 'envio' ? 'block' : 'none';
         }
+
         function changeQty(index, delta) {
             const cart = getCart();
             const maxStock = cart[index].stock || 1;
@@ -76,6 +77,11 @@
         cart[index].qty += delta;
         if (cart[index].qty <= 0) cart.splice(index, 1);
         saveCart(cart);
+}
+        function removeItem(index) {
+    const cart = getCart();
+    cart.splice(index, 1);
+    saveCart(cart);
 }
 
         function renderCart() {
