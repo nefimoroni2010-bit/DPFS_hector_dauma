@@ -7,7 +7,7 @@
     <main class="page-container">
         <div class="detail-card">
             <div class="detail-img-box">
-                <img src="/assets/img/<%= product.image %>" alt="<%= product.name %>">
+                <img src="<%= product.image && product.image.startsWith('http') ? product.image : '/assets/img/' + product.image %>" alt="<%= product.name %>">
             </div>
 
             <div class="detail-info">
