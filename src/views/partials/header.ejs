@@ -15,7 +15,7 @@
     <% } %>
     <li>
         <a href="/users/profile" style="display: flex; align-items: center; gap: 8px; color: #25d366;">
-            <img src="/assets/img/avatars/<%= locals.userLogged.image %>" alt="Avatar" style="width: 28px; height: 28px; border-radius: 50%; object-fit: cover;">
+           <img src="<%= locals.userLogged.image && locals.userLogged.image.startsWith('http') ? locals.userLogged.image : '/assets/img/users/' + (locals.userLogged.image || 'default-avatar.png') %>" alt="Avatar" style="width: 28px; height: 28px; border-radius: 50%; object-fit: cover;">
             <%= locals.userLogged.first_name %>
 
         </a>
