@@ -19,7 +19,11 @@ module.exports = {
     database: process.env.MYSQLDATABASE,
     host: process.env.MYSQLHOST,
     port: process.env.MYSQLPORT,
-    dialect: 'mysql'
+    dialect: 'mysql',
+    dialectOptions: {
+      allowPublicKeyRetrieval: true
+    }
   }
+
 
 };
