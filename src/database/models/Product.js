@@ -25,7 +25,7 @@ module.exports = (sequelize, DataTypes) => {
             allowNull: false
         },
         stock: {
-           type: dataTypes.INTEGER,
+           type: DataTypes.INTEGER,
            allowNull: false,
            defaultValue: 1
         },
