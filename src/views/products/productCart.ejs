@@ -99,7 +99,7 @@
                 subtotal += item.price * item.qty;
                 return `
                     <div class="cart-item">
-                        <img src="/assets/img/${item.image}" alt="${item.name}">
+                       <img src="${item.image && item.image.startsWith('http') ? item.image : '/assets/img/' + item.image}" alt="${item.name}">
                         <div class="cart-item-info">
                             <h3>${item.name}</h3>
                             <span class="precio-tag" style="margin: 0; font-size: 1.1rem;">$ ${(item.price * item.qty).toLocaleString('es-AR')}</span>
@@ -153,6 +153,7 @@
             }
 
             window.open(`https://wa.me{WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
+
         }
 
         renderCart();
