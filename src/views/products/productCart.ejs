@@ -28,14 +28,23 @@
                     </select>
 
                     <div id="shippingAddressBox" style="display: none; margin-top: 10px;">
+                        <label for="shippingZip" style="display: block; font-size: 0.85rem; margin-bottom: 5px; color: #b5b5b5;">
+                        Código Postal (4 números) *
+                        </label>
+                        <input type="text" id="shippingZip" maxlength="4" oninput="renderCart()" placeholder="Ej: 1642" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #3d355a; background: #1e1b2e; color: #fff; margin-bottom: 8px;">
+                        <small id="shippingZoneText" style="display: block; margin-bottom: 10px; color: #25d366; font-weight: bold;"></small>
+
                         <label for="shippingAddress" style="display: block; font-size: 0.85rem; margin-bottom: 5px; color: #b5b5b5;">
-                            Dirección completa y Localidad *
+                        Dirección completa y Localidad *
                         </label>
                         <input type="text" id="shippingAddress" placeholder="Ej: Av. Centenario 450, Piso 2, San Isidro" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #3d355a; background: #1e1b2e; color: #fff; margin-bottom: 8px;">
                         <input type="text" id="shippingNotes" placeholder="Entre calles / Referencias (opcional)" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #3d355a; background: #1e1b2e; color: #fff;">
                     </div>
                 </div>
-
+                <div class="summary-row" id="shippingCostRow" style="display: none;">
+                    <span>Costo de Envío</span>
+                    <span id="shippingCostAmount">$ 0</span>
+                </div>
                 <div class="summary-total">
                     <span>TOTAL</span>
                     <span id="totalAmount">$ 0</span>
@@ -49,8 +58,7 @@
         </div>
     </main>
 
-    <script>
-        // REEMPLAZAR POR EL WHATSAPP REAL DEL NEGOCIO (549 + código de área + número sin 0 ni 15)
+     <script>
         const WHATSAPP_NUMBER = '5491121629963';
 
         function getCart() {
@@ -65,30 +73,55 @@
         function toggleShippingAddress() {
             const type = document.getElementById('deliveryType').value;
             document.getElementById('shippingAddressBox').style.display = type === 'envio' ? 'block' : 'none';
+            renderCart();
+        }
+
+        function getShippingInfo() {
+            const type = document.getElementById('deliveryType').value;
+            if (type !== 'envio') return { cost: 0, label: 'Retiro por local (San Isidro)' };
+
+            const cp = Number(document.getElementById('shippingZip').value.replace(/\D/g, ''));
+            if (!cp || String(cp).length < 4) {
+                return { cost: 0, label: 'Ingresá tu Código Postal (4 dígitos)' };
+            }
+
+            if (cp >= 1636 && cp <= 1648) return { cost: 3500, label: 'Zona San Isidro / V. López / San Fernando ($ 3.500)' };
+            if (cp >= 1000 && cp <= 1499) return { cost: 5500, label: 'CABA - Moto Mensajería ($ 5.500)' };
+            if (cp >= 1600 && cp <= 1899) return { cost: 6500, label: 'GBA Norte / Oeste / Sur ($ 6.500)' };
+            if (cp >= 1900 && cp <= 9999) return { cost: 9500, label: 'Interior del País - Encomienda ($ 9.500)' };
+
+            return { cost: 0, label: 'Código postal no reconocido' };
         }
 
         function changeQty(index, delta) {
             const cart = getCart();
             const maxStock = cart[index].stock || 1;
             if (delta > 0 && cart[index].qty + delta > maxStock) {
-            alert(`Stock máximo disponible: ${maxStock} unidad(es).`);
-        return;
-    }
-        cart[index].qty += delta;
-        if (cart[index].qty <= 0) cart.splice(index, 1);
-        saveCart(cart);
-}
+                alert(`Stock máximo disponible: ${maxStock} unidad(es).`);
+                return;
+            }
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            saveCart(cart);
+        }
+
         function removeItem(index) {
-    const cart = getCart();
-    cart.splice(index, 1);
-    saveCart(cart);
-}
+            const cart = getCart();
+            cart.splice(index, 1);
+            saveCart(cart);
+        }
 
         function renderCart() {
             const cart = getCart();
             const container = document.getElementById('cartItemsContainer');
+            const shipping = getShippingInfo();
+            const isEnvio = document.getElementById('deliveryType').value === 'envio';
             let totalQty = 0;
             let subtotal = 0;
+
+            document.getElementById('shippingZoneText').textContent = isEnvio ? shipping.label : '';
+            document.getElementById('shippingCostRow').style.display = isEnvio ? 'flex' : 'none';
+            document.getElementById('shippingCostAmount').textContent = '$ ' + shipping.cost.toLocaleString('es-AR');
 
             if (cart.length === 0) {
                 container.innerHTML = '<p style="color: #b5b5b5; padding: 20px;">Tu carrito está vacío. Explorá el catálogo para agregar productos o servicios.</p>';
@@ -101,9 +134,10 @@
             container.innerHTML = cart.map((item, idx) => {
                 totalQty += item.qty;
                 subtotal += item.price * item.qty;
+                const imgSrc = item.image && item.image.startsWith('http') ? item.image : '/assets/img/' + item.image;
                 return `
                     <div class="cart-item">
-                       <img src="${item.image && item.image.startsWith('http') ? item.image : '/assets/img/' + item.image}" alt="${item.name}">
+                        <img src="${imgSrc}" alt="${item.name}">
                         <div class="cart-item-info">
                             <h3>${item.name}</h3>
                             <span class="precio-tag" style="margin: 0; font-size: 1.1rem;">$ ${(item.price * item.qty).toLocaleString('es-AR')}</span>
@@ -118,9 +152,10 @@
                 `;
             }).join('');
 
+            const finalTotal = subtotal + shipping.cost;
             document.getElementById('totalQty').textContent = totalQty;
             document.getElementById('subtotalAmount').textContent = '$ ' + subtotal.toLocaleString('es-AR');
-            document.getElementById('totalAmount').textContent = '$ ' + subtotal.toLocaleString('es-AR');
+            document.getElementById('totalAmount').textContent = '$ ' + finalTotal.toLocaleString('es-AR');
         }
 
         function sendOrderWhatsApp() {
@@ -131,33 +166,44 @@
             }
 
             const deliveryType = document.getElementById('deliveryType').value;
+            const zip = document.getElementById('shippingZip').value.trim();
             const address = document.getElementById('shippingAddress').value.trim();
             const notes = document.getElementById('shippingNotes').value.trim();
+            const shipping = getShippingInfo();
 
-            if (deliveryType === 'envio' && address.length < 5) {
-                alert('Por favor ingresá tu dirección y localidad para el envío a domicilio.');
-                document.getElementById('shippingAddress').focus();
-                return;
+            if (deliveryType === 'envio') {
+                if (zip.length < 4) {
+                    alert('Por favor ingresá un Código Postal válido de 4 dígitos.');
+                    document.getElementById('shippingZip').focus();
+                    return;
+                }
+                if (address.length < 5) {
+                    alert('Por favor ingresá tu dirección y localidad para el envío a domicilio.');
+                    document.getElementById('shippingAddress').focus();
+                    return;
+                }
             }
 
-            let total = 0;
+            let subtotal = 0;
             let text = '¡Hola Insert Coin San Isidro! Quiero realizar el siguiente pedido:\n\n';
             cart.forEach(item => {
                 const lineTotal = item.price * item.qty;
-                total += lineTotal;
+                subtotal += lineTotal;
                 text += `• ${item.qty}x ${item.name} ($ ${lineTotal.toLocaleString('es-AR')})\n`;
             });
 
-            text += `\n*Total estimado:* $ ${total.toLocaleString('es-AR')}\n`;
+            text += `\n*Subtotal:* $ ${subtotal.toLocaleString('es-AR')}`;
             if (deliveryType === 'envio') {
-                text += `*Entrega:* Envío a domicilio\n*Dirección:* ${address}`;
+                text += `\n*Envío (CP ${zip}):* $ ${shipping.cost.toLocaleString('es-AR')}`;
+                text += `\n*TOTAL:* $ ${(subtotal + shipping.cost).toLocaleString('es-AR')}`;
+                text += `\n*Dirección:* ${address} (CP ${zip})`;
                 if (notes) text += `\n*Referencias:* ${notes}`;
             } else {
-                text += `*Entrega:* Retiro por local (San Isidro)`;
+                text += `\n*TOTAL:* $ ${subtotal.toLocaleString('es-AR')}`;
+                text += `\n*Entrega:* Retiro por local (San Isidro)`;
             }
 
-            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
-
+            window.open(`https://wa.me{WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
         }
 
         renderCart();
