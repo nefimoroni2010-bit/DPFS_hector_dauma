@@ -65,7 +65,7 @@ const productsController = {
                 description: req.body.description,
                 image: req.file ? req.file.filename : 'consolas2.jpg',
                 colors: req.body.colors,
-                price: Number(String(req.body.price).replace(/[^0-9]/g, '')) || 0,
+                price: Math.round(Number(String(req.body.price).replace(',', '.'))) || 0,
                 stock: Number(req.body.stock) || 0,
                 category_id: req.body.category_id || 1
             });
@@ -111,8 +111,8 @@ const productsController = {
                     description: req.body.description,
                     image: req.file ? req.file.filename : product.image,
                     colors: req.body.colors,
-                    price: Number(String(req.body.price).replace(/[^0-9]/g, '')) || 0,
-                     stock: Number(req.body.stock) || 0,
+                    price: Math.round(Number(String(req.body.price).replace(',', '.'))) || 0,
+                    stock: Number(req.body.stock) || 0,
                     category_id: req.body.category_id || product.category_id
                 }, {
                     where: { id: req.params.id }

@@ -58,7 +58,7 @@
         </div>
     </main>
 
-     <script>
+         <script>
         const WHATSAPP_NUMBER = '5491121629963';
 
         function getCart() {
@@ -74,23 +74,6 @@
             const type = document.getElementById('deliveryType').value;
             document.getElementById('shippingAddressBox').style.display = type === 'envio' ? 'block' : 'none';
             renderCart();
-        }
-
-        function getShippingInfo() {
-            const type = document.getElementById('deliveryType').value;
-            if (type !== 'envio') return { cost: 0, label: 'Retiro por local (San Isidro)' };
-
-            const cp = Number(document.getElementById('shippingZip').value.replace(/\D/g, ''));
-            if (!cp || String(cp).length < 4) {
-                return { cost: 0, label: 'Ingresá tu Código Postal (4 dígitos)' };
-            }
-
-            if (cp >= 1636 && cp <= 1648) return { cost: 3500, label: 'Zona San Isidro / V. López / San Fernando ($ 3.500)' };
-            if (cp >= 1000 && cp <= 1499) return { cost: 5500, label: 'CABA - Moto Mensajería ($ 5.500)' };
-            if (cp >= 1600 && cp <= 1899) return { cost: 6500, label: 'GBA Norte / Oeste / Sur ($ 6.500)' };
-            if (cp >= 1900 && cp <= 9999) return { cost: 9500, label: 'Interior del País - Encomienda ($ 9.500)' };
-
-            return { cost: 0, label: 'Código postal no reconocido' };
         }
 
         function changeQty(index, delta) {
@@ -114,14 +97,15 @@
         function renderCart() {
             const cart = getCart();
             const container = document.getElementById('cartItemsContainer');
-            const shipping = getShippingInfo();
             const isEnvio = document.getElementById('deliveryType').value === 'envio';
             let totalQty = 0;
             let subtotal = 0;
 
-            document.getElementById('shippingZoneText').textContent = isEnvio ? shipping.label : '';
+            document.getElementById('shippingZoneText').textContent = isEnvio
+                ? 'Costo de envío: A convenir con el vendedor (según peso y destino)'
+                : '';
             document.getElementById('shippingCostRow').style.display = isEnvio ? 'flex' : 'none';
-            document.getElementById('shippingCostAmount').textContent = '$ ' + shipping.cost.toLocaleString('es-AR');
+            document.getElementById('shippingCostAmount').textContent = 'A convenir';
 
             if (cart.length === 0) {
                 container.innerHTML = '<p style="color: #b5b5b5; padding: 20px;">Tu carrito está vacío. Explorá el catálogo para agregar productos o servicios.</p>';
@@ -152,10 +136,9 @@
                 `;
             }).join('');
 
-            const finalTotal = subtotal + shipping.cost;
             document.getElementById('totalQty').textContent = totalQty;
             document.getElementById('subtotalAmount').textContent = '$ ' + subtotal.toLocaleString('es-AR');
-            document.getElementById('totalAmount').textContent = '$ ' + finalTotal.toLocaleString('es-AR');
+            document.getElementById('totalAmount').textContent = '$ ' + subtotal.toLocaleString('es-AR');
         }
 
         function sendOrderWhatsApp() {
@@ -169,16 +152,15 @@
             const zip = document.getElementById('shippingZip').value.trim();
             const address = document.getElementById('shippingAddress').value.trim();
             const notes = document.getElementById('shippingNotes').value.trim();
-            const shipping = getShippingInfo();
 
             if (deliveryType === 'envio') {
                 if (zip.length < 4) {
-                    alert('Por favor ingresá un Código Postal válido de 4 dígitos.');
+                    alert('Por favor ingresá tu Código Postal (4 dígitos) para cotizar el envío.');
                     document.getElementById('shippingZip').focus();
                     return;
                 }
                 if (address.length < 5) {
-                    alert('Por favor ingresá tu dirección y localidad para el envío a domicilio.');
+                    alert('Por favor ingresá tu dirección y localidad para el envío.');
                     document.getElementById('shippingAddress').focus();
                     return;
                 }
@@ -192,14 +174,12 @@
                 text += `• ${item.qty}x ${item.name} ($ ${lineTotal.toLocaleString('es-AR')})\n`;
             });
 
-            text += `\n*Subtotal:* $ ${subtotal.toLocaleString('es-AR')}`;
+            text += `\n*Total productos:* $ ${subtotal.toLocaleString('es-AR')}`;
             if (deliveryType === 'envio') {
-                text += `\n*Envío (CP ${zip}):* $ ${shipping.cost.toLocaleString('es-AR')}`;
-                text += `\n*TOTAL:* $ ${(subtotal + shipping.cost).toLocaleString('es-AR')}`;
+                text += `\n*Envío:* A convenir con el vendedor`;
                 text += `\n*Dirección:* ${address} (CP ${zip})`;
                 if (notes) text += `\n*Referencias:* ${notes}`;
             } else {
-                text += `\n*TOTAL:* $ ${subtotal.toLocaleString('es-AR')}`;
                 text += `\n*Entrega:* Retiro por local (San Isidro)`;
             }
 
