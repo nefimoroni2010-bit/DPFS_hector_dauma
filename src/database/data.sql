@@ -18,8 +18,10 @@ INSERT INTO product_categories (id, name) VALUES
 (4, 'Accesorios');
 
 -- Poblar productos iniciales de Insert Coin San Isidro
-INSERT INTO products (name, description, image, colors, price, category_id) VALUES
-('Consola Retro Arcade + 10.000 Juegos', 'Incluye 2 joysticks inalámbricos estilo clásico, conexión directa HDMI Full HD y garantía escrita de 6 meses.', 'consolas2.jpg', 'Negro / Clásico', 65000.00, 1),
-('Limpieza Profunda + Pasta Térmica PS4', 'Remoción de polvo extremo, limpieza de disipador y cambio de pasta térmica de alta conductividad.', 'service3.jpg', 'Todos los modelos PS4', 25000.00, 2),
-('Flasheo de Consola + Pack de Juegos', 'Liberación en 24 hs sin abrir la consola + pack de juegos a elección e instructivos paso a paso.', 'flasheos1.jpg', 'PS3 / PS4 / Switch / PSP', 30000.00, 3),
-('Reparación de Drift en Joysticks', 'Cambio de módulos analógicos originales en mandos de PS5 / Xbox Series para recuperar precisión.', 'joystik-despues.jpeg', 'Blanco / Negro', 18000.00, 2);
+-- Poblar productos iniciales de Insert Coin San Isidro
+INSERT INTO products (name, description, image, colors, price, stock, category_id) VALUES
+('Consola Retro Arcade + 10.000 Juegos', 'Incluye 2 joysticks inalámbricos estilo clásico, conexión directa HDMI Full HD y garantía escrita de 6 meses.', 'consolas2.jpg', 'Negro / Clásico', 65000.00, 5, 1),
+('Limpieza Profunda + Pasta Térmica PS4', 'Remoción de polvo extremo, limpieza de disipador y cambio de pasta térmica de alta conductividad.', 'service3.jpg', 'Todos los modelos PS4', 25000.00, 10, 2),
+('Flasheo de Consola + Pack de Juegos', 'Liberación en 24 hs sin abrir la consola + pack de juegos a elección e instructivos paso a paso.', 'flasheos1.jpg', 'PS3 / PS4 / Switch / PSP', 30000.00, 10, 3),
+('Reparación de Drift en Joysticks', 'Cambio de módulos analógicos originales en mandos de PS5 / Xbox Series para recuperar precisión.', 'joystik-despues.jpeg', 'Blanco / Negro', 18000.00, 8, 2);
+

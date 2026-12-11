@@ -59,14 +59,17 @@ const productsController = {
         }
 
         try {
-            await db.Product.create({
+                const categories = await db.ProductCategory.findAll();
+                const product = await db.Product.create({
                 name: req.body.name,
                 description: req.body.description,
                 image: req.file ? req.file.filename : 'consolas2.jpg',
                 colors: req.body.colors,
                 price: Number(String(req.body.price).replace(/[^0-9]/g, '')) || 0,
+                stock: Number(req.body.stock) || 0,
                 category_id: req.body.category_id || 1
             });
+
             res.redirect('/products');
         } catch (error) {
             console.error(error);

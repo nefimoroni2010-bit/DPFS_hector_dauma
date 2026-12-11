@@ -34,6 +34,7 @@ CREATE TABLE products (
     image VARCHAR(255) NOT NULL DEFAULT 'consolas2.jpg',
     colors VARCHAR(100),
     price DECIMAL(10, 2) NOT NULL,
+    stock INT NOT NULL DEFAULT 1,
     category_id INT UNSIGNED NOT NULL,
     CONSTRAINT fk_products_category FOREIGN KEY (category_id) REFERENCES product_categories(id)
 );

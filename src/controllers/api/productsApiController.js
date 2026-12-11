@@ -21,6 +21,11 @@ const productsApiController = {
                 id: prod.id,
                 name: prod.name,
                 description: prod.description,
+                price: prod.price,
+                stock: prod.stock,
+                imageUrl: prod.image && prod.image.startsWith('http')
+                    ? prod.image
+                    : `${host}/assets/img/${prod.image}`,
                 categories: prod.category ? [prod.category.name] : [],
                 detail: `${host}/api/products/${prod.id}`
             }));
@@ -52,7 +57,9 @@ const productsApiController = {
             return res.json({
                 ...productPlain,
                 categories: product.category ? [product.category.name] : [],
-                imageUrl: `${host}/assets/img/${product.image}`
+                imageUrl: product.image && product.image.startsWith('http')
+                    ? product.image
+                    : `${host}/assets/img/${product.image}`
             });
         } catch (error) {
             console.error(error);
@@ -62,4 +69,5 @@ const productsApiController = {
 };
 
 module.exports = productsApiController;
+
 

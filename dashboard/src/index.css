@@ -1,0 +1,151 @@
+:root {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #14121f;
+  color: #f4f4f8;
+}
+
+body {
+  margin: 0;
+  background-color: #14121f;
+}
+
+.dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 20px;
+}
+
+.dashboard-header {
+  border-bottom: 1px solid #2e2846;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+}
+
+.dashboard-header h1 {
+  margin: 0 0 6px;
+  font-size: 1.7rem;
+  color: #ffffff;
+}
+
+.muted {
+  color: #a8a3bd;
+  margin: 0;
+}
+
+.dashboard-content {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.metric-card,
+.panel-card {
+  background: #1e1b2e;
+  border: 1px solid #2e2846;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.metric-label {
+  display: block;
+  font-size: 0.9rem;
+  color: #a8a3bd;
+  margin-bottom: 8px;
+}
+
+.metric-value {
+  font-size: 2rem;
+}
+
+.two-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.last-product {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.last-product-img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid #3d355a;
+}
+
+.badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.badge {
+  background: #2b2640;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+.badge-green {
+  color: #25d366;
+}
+
+.badge-gold {
+  color: #ffd166;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.category-pill {
+  background: #14121f;
+  border: 1px solid #2e2846;
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid #2e2846;
+}
+
+th {
+  color: #b076eb;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.error-msg {
+  color: #ff4d6d;
+}
